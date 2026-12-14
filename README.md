@@ -98,9 +98,9 @@ cd backend && TEST_DATABASE_URL="$DATABASE_URL" go test -v -cover ./...
 Use a test database: the tests add rows. Coverage in the last run: 79.1%.
 
 ## Performance
-Index on `(created_by, id)`, connection pool (20 open), paginated lists, server timeouts.
-Listing one user's tasks among 200,000 rows (1,000 users), one local `EXPLAIN ANALYZE` run:
-**4.58 ms without the index, 0.19 ms with it.**
+- **Owner-based task queries:** The `(created_by, id)` index supports filtering a user's tasks and ordering them by ID. Task lists are paginated, with a maximum page size of 100.
+- **Bounded resources:** The database pool is configured for up to 20 open and 10 idle connections, with a 30-minute connection lifetime. HTTP read, write, and idle timeouts help prevent requests from holding server resources indefinitely.
+- **Local query-plan comparison:** In one local `EXPLAIN ANALYZE` run listing a user's tasks among 200,000 rows across 1,000 users, execution took **4.58 ms without the index and 0.19 ms with it**. This is an illustrative single-run result, not a production load-test guarantee.
 
 ## Security
 - bcrypt (cost 12); password hashes are never returned.
