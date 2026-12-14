@@ -91,3 +91,23 @@ func TestRateLimit(t *testing.T) {
 		call(t, h, want, "POST", "/api/auth/login", "", "not json")
 	}
 }
+
+func TestGinSecurityHeaders(t *testing.T) {
+	h := routes(10)
+	r := httptest.NewRequest("GET", "/api/tasks", nil)
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+
+	if w.Code != http.StatusUnauthorized {
+		t.Fatalf("got status %d, want %d", w.Code, http.StatusUnauthorized)
+	}
+	for name, want := range map[string]string{
+		"X-Content-Type-Options": "nosniff",
+		"X-Frame-Options":        "DENY",
+		"Cache-Control":          "no-store",
+	} {
+		if got := w.Header().Get(name); got != want {
+			t.Errorf("%s: got %q, want %q", name, got, want)
+		}
+	}
+}

@@ -4,10 +4,10 @@ A role-based task management application with a Go REST API, PostgreSQL storage,
 
 **Engineering approach:** The required workflows are supported by a layered backend, documented design trade-offs, backend-enforced security, API tests, and a measured index optimization.
 
-**Stack:** Go 1.22+ (net/http), PostgreSQL, Angular 19 (SCSS, dark theme), JWT, bcrypt
+**Stack:** Go 1.22+ (Gin), PostgreSQL, Angular 19 (SCSS, dark theme), JWT, bcrypt
 
 ## Structure
-    backend/    Go API: router, middleware, handler, service, repository, model, tests
+    backend/    Go API: Gin router, middleware, handler, service, repository, model, tests
     frontend/   Angular UI and SCSS styles
     database/   schema.sql
     docs/       Postman collection, screenshots
@@ -84,7 +84,7 @@ All errors look like `{"error":"message"}`: 400 invalid data or duplicate email,
 ## Design decisions
 | Decision | Reason | Trade-off |
 |---|---|---|
-| Standard library router, plain SQL | Few dependencies, easy to review | More hand-written code |
+| Gin router, plain SQL | Clear routing and middleware with a lightweight handler layer | Adds a framework dependency |
 | One package, one file per layer | Right size for this project | Split into packages if it grows |
 | Role read from the database per request | Role changes and deleted users apply at once | One extra query |
 | 1 hour JWT, no refresh or revocation | Stateless and simple | Logout does not invalidate a copied token |

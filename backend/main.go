@@ -4,8 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	_ "github.com/lib/pq"
-	"golang.org/x/crypto/bcrypt"
 	"log"
 	"net/http"
 	"os"
@@ -14,24 +12,30 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/gin-gonic/gin"
+	_ "github.com/lib/pq"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var db *sql.DB
 var secret, dummyHash []byte
 
 // routes builds the layers and wires the endpoints; tests use it too.
-func routes(authLimit int) http.Handler {
+func routes(authLimit int) *gin.Engine {
 	h := Handler{Service{Repo{db}, secret, dummyHash}}
-	m, limited := http.NewServeMux(), rateLimit(authLimit, time.Minute)
-	m.HandleFunc("POST /api/auth/register", limited(h.register))
-	m.HandleFunc("POST /api/auth/login", limited(h.login))
-	m.HandleFunc("POST /api/tasks", h.auth(h.create))
-	m.HandleFunc("GET /api/tasks", h.auth(h.list))
-	m.HandleFunc("GET /api/tasks/{id}", h.auth(h.get))
-	m.HandleFunc("PUT /api/tasks/{id}", h.auth(h.update))
-	m.HandleFunc("DELETE /api/tasks/{id}", h.auth(h.remove))
-	m.HandleFunc("GET /api/admin/users", h.auth(h.users))
-	return secure(m)
+	m := gin.New()
+	m.Use(gin.Recovery(), secure)
+	limited := rateLimit(authLimit, time.Minute)
+	m.POST("/api/auth/register", limited, h.register)
+	m.POST("/api/auth/login", limited, h.login)
+	m.POST("/api/tasks", h.auth(), h.create)
+	m.GET("/api/tasks", h.auth(), h.list)
+	m.GET("/api/tasks/:id", h.auth(), h.get)
+	m.PUT("/api/tasks/:id", h.auth(), h.update)
+	m.DELETE("/api/tasks/:id", h.auth(), h.remove)
+	m.GET("/api/admin/users", h.auth(), h.users)
+	return m
 }
 
 func main() {
