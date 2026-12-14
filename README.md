@@ -4,7 +4,7 @@ A role-based task management application with a Go REST API, PostgreSQL storage,
 
 **Engineering approach:** The required workflows are supported by a layered backend, documented design trade-offs, backend-enforced security, API tests, and a measured index optimization.
 
-**Stack:** Go 1.22+ (Gin), PostgreSQL, Angular 19 (SCSS, dark theme), JWT, bcrypt
+**Stack:** Go 1.22+ (Gin), PostgreSQL, Angular 19 (SCSS), JWT, bcrypt
 
 ## Structure
     backend/    Go API: Gin router, middleware, handler, service, repository, model, tests
