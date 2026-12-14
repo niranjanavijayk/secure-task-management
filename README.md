@@ -2,6 +2,8 @@
 
 A role-based task management application with a Go REST API, PostgreSQL storage, and an Angular web interface. It supports authenticated task workflows, ownership-based access, and administrator operations.
 
+**Engineering approach:** The required workflows are supported by a layered backend, documented design trade-offs, backend-enforced security, API tests, and a measured index optimization.
+
 **Stack:** Go 1.22+ (net/http), PostgreSQL, Angular 19 (dark theme), JWT, bcrypt
 
 ## Structure
