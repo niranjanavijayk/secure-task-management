@@ -1,6 +1,6 @@
 # Secure Task Management System
 
-A task management API and web UI with authentication and role-based access control.
+A role-based task management application with a Go REST API, PostgreSQL storage, and an Angular web interface. It supports authenticated task workflows, ownership-based access, and administrator operations.
 
 **Stack:** Go 1.22+ (net/http), PostgreSQL, Angular 19 (dark theme), JWT, bcrypt
 
@@ -110,78 +110,77 @@ Listing one user's tasks among 200,000 rows (1,000 users), one local `EXPLAIN AN
 - Not included: HTTPS (terminate TLS at a proxy) and token revocation.
 
 ## Screenshots
-Save each capture in `docs/screenshots/` with the file name shown; it then appears here.
 
 ### Web UI
 
-**Task updated** (`ui-6-updated.png`)
+**`ui-6-updated.png` — User view showing a saved task and its current status.**
 
 ![Task updated](docs/screenshots/ui-6-updated.png)
 
-**Admin sees all tasks** (`ui-7-admin.png`)
+**`ui-7-admin.png` — Administrator view with access to tasks across users.**
 
 ![Admin sees all tasks](docs/screenshots/ui-7-admin.png)
 
 ### Automated tests
 
-**test.sh: required test cases** (`test-run.png`)
+**`test-run.png` — Integration script results for authentication, permissions, and task operations.**
 
 ![test.sh: required test cases](docs/screenshots/test-run.png)
 
-**Go tests** (`go-test.png`)
+**`go-test.png` — Go test suite completed with coverage output.**
 
 ![Go tests](docs/screenshots/go-test.png)
 
-### Postman
+### API requests
 
-**Register a new user** (`01.png`)
+**`01.png` — Successful registration returns the new user's details.**
 
 ![Register a new user](docs/screenshots/01.png)
 
-**Register with an existing email** (`02.png`)
+**`02.png` — Duplicate registration is rejected with a clear error.**
 
 ![Register with an existing email](docs/screenshots/02.png)
 
-**Login with valid credentials** (`03.png`)
+**`03.png` — Successful login returns a token and user details.**
 
 ![Login with valid credentials](docs/screenshots/03.png)
 
-**Login with wrong password** (`04.png`)
+**`04.png` — Invalid login credentials return an unauthorized response.**
 
 ![Login with wrong password](docs/screenshots/04.png)
 
-**No token** (`05.png`)
+**`05.png` — A protected request without a token is rejected.**
 
 ![No token](docs/screenshots/05.png)
 
-**Invalid or expired token** (`06.png`)
+**`06.png` — An invalid or expired token cannot access protected routes.**
 
 ![Invalid or expired token](docs/screenshots/06.png)
 
-**Create a task as a user** (`07.png`)
+**`07.png` — A signed-in user creates a task successfully.**
 
 ![Create a task as a user](docs/screenshots/07.png)
 
-**Retrieve own tasks** (`08.png`)
+**`08.png` — A user retrieves their own tasks.**
 
 ![Retrieve own tasks](docs/screenshots/08.png)
 
-**Update another user's task** (`09a.png`)
+**`09a.png` — A user cannot update another user's task.**
 
 ![Update another user's task](docs/screenshots/09a.png)
 
-**Delete another user's task** (`09b.png`)
+**`09b.png` — A user cannot delete another user's task.**
 
 ![Delete another user's task](docs/screenshots/09b.png)
 
-**Admin-only operation as a user** (`10.png`)
+**`10.png` — A regular user is denied access to the administrator users endpoint.**
 
 ![Admin-only operation as a user](docs/screenshots/10.png)
 
-**Admin updates another user's task** (`11a.png`)
+**`11a.png` — An administrator updates a task owned by another user.**
 
 ![Admin updates another user's task](docs/screenshots/11a.png)
 
-**Admin deletes another user's task** (`11b.png`)
+**`11b.png` — An administrator deletes a task owned by another user.**
 
 ![Admin deletes another user's task](docs/screenshots/11b.png)
