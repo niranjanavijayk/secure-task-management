@@ -115,6 +115,10 @@ Use a test database: the tests add rows. Coverage in the last run: 79.1%.
 
 ### Web UI
 
+**`ui-1-login.png` — Login screen with the registration option for new users.**
+
+![Login and registration screen](docs/screenshots/ui-1-login.png)
+
 **`ui-6-updated.png` — User view showing a saved task and its current status.**
 
 ![Task updated](docs/screenshots/ui-6-updated.png)
